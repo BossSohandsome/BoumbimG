@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Boumbim 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:#000;
+}
+#scene{
+  position:fixed;
+  inset:0;
+  background:url("bg.jpg") center/cover no-repeat;
+  animation:bgMove 20s ease-in-out infinite alternate;
+}
+@keyframes bgMove{
+  from{transform:scale(1);}
+  to{transform:scale(1.05);}
+}
+
+/* overlay */
+#overlay{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+/* Gift */
+#gift{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:80px;
+  cursor:pointer;
+  pointer-events:auto;
+  animation:giftBounce 2s infinite;
+}
+@keyframes giftBounce{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-10px)}
+}
+
+/* Firework text */
+.firework-text{
+  position:absolute;
+  left:50%;
+  top:40%;
+  transform:translate(-50%,-50%);
+  font-family:'Pacifico',cursive;
+  font-size:64px;
+  color:#ffeb3b;
+  text-shadow:0 0 20px red,0 0 40px gold;
+  animation:boom 2s ease-out forwards;
+}
+@keyframes boom{
+  0%{opacity:0; transform:translate(-50%,-50%) scale(0)}
+  50%{opacity:1; transform:translate(-50%,-50%) scale(1.3)}
+  100%{opacity:0; transform:translate(-50%,-80%) scale(1)}
+}
+
+/* Snow */
+.snow{
+  position:absolute;
+  top:-10px;
+  color:white;
+  font-size:14px;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+  to{transform:translateY(110vh)}
+}
+
+/* Penguin */
+#penguin{
+  position:absolute;
+  bottom:30px;
+  left:-120px;
+  font-size:70px;
+  display:none;
+  animation:walk 8s linear forwards;
+}
+@keyframes walk{
+  to{left:110%}
+}
+
+/* Cat */
+#cat{
+  position:absolute;
+  bottom:20px;
+  right:-120px;
+  font-size:70px;
+  display:none;
+  animation:catWalk 4s ease-out forwards;
+}
+@keyframes catWalk{
+  to{right:30px}
+}
+
+/* Controls */
+#controls{
+  position:fixed;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  z-index:10;
+}
+button{
+  padding:10px 14px;
+  border:none;
+  border-radius:20px;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene"></div>
+<div id="overlay"></div>
+
+<div id="gift">🎁</div>
+<div id="penguin">🐧</div>
+<div id="cat">🐱</div>
+
+<div id="controls">
+  <button onclick="snow()">❄️ หิมะ</button>
+  <button onclick="penguin()">🐧 เพนกวิน</button>
+  <button onclick="cat()">🐱 แมว</button>
+  <button onclick="music()">🎵 เพลง</button>
+</div>
+
+<audio id="bgm" src="christmas.mp3" loop></audio>
+
+<script>
+const overlay=document.getElementById("overlay");
+
+/* Firework */
+document.getElementById("gift").onclick=()=>{
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      const t=document.createElement("div");
+      t.className="firework-text";
+      t.innerText="Boumbim";
+      t.style.left=Math.random()*60+20+"%";
+      t.style.top=Math.random()*40+20+"%";
+      overlay.appendChild(t);
+      setTimeout(()=>t.remove(),2000);
+    },i*300);
+  }
+};
+
+/* Snow */
+function snow(){
+  for(let i=0;i<100;i++){
+    const s=document.createElement("div");
+    s.className="snow";
+    s.innerText="❄";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=Math.random()*5+5+"s";
+    overlay.appendChild(s);
+    setTimeout(()=>s.remove(),10000);
+  }
+}
+
+/* Penguin */
+function penguin(){
+  const p=document.getElementById("penguin");
+  p.style.display="block";
+  p.style.left="-120px";
+  p.style.animation="walk 8s linear forwards";
+}
+
+/* Cat */
+function cat(){
+  const c=document.getElementById("cat");
+  c.style.display="block";
+  c.style.right="-120px";
+  c.style.animation="catWalk 4s ease-out forwards";
+}
+
+/* Music */
+function music(){
+  const m=document.getElementById("bgm");
+  m.paused?m.play():m.pause();
+}
+</script>
+
+</body>
+</html>
